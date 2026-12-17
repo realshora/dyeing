@@ -1,4 +1,4 @@
-/* Offline shell storage stays separate from shared Cache Storage. */
+/* Release 2. Offline shell storage stays separate from shared Cache Storage. */
 const SHELL = new URL('./', self.registration.scope).href;
 const DB = 'tawheed.dyeing.offline/v1:' + new URL(SHELL).pathname;
 const STORE = 'shell';
