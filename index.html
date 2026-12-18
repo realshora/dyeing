@@ -257,12 +257,42 @@ a{color:inherit;text-decoration:none}
 .inv-actions{display:flex;gap:10px;margin:14px 0}
 .sheet-wrap{overflow:hidden;position:relative;border-radius:24px}
 .sheet{
-  width:210mm;height:297mm;background:#FFFFFF;color:var(--ink);
+  width:210mm;min-height:297mm;background:#FFFFFF;color:var(--ink);
   transform-origin:top right;position:relative;box-shadow:0 14px 34px rgba(47,33,24,.16);
-  display:flex;flex-direction:column;overflow:hidden;
+  display:flex;flex-direction:column;overflow:visible;
 }
 .sheet *{box-sizing:border-box}
-.sheet .s-top{display:flex;align-items:center;justify-content:space-between;gap:8mm;padding:7mm 12mm 5mm;
+
+/* ---- 2026-12-18 · الورقة بتطول مع المحتوى + صفحات A4 نضيفة ---- */
+.sheet-pages{display:flex;flex-direction:column;gap:16px}
+.sheet .s-cont{display:flex;align-items:center;justify-content:space-between;gap:6mm;
+  padding:12mm 12mm 4mm;border-bottom:.8mm solid #EFA97E}
+.sheet .s-cont .sc-name{font-family:var(--kufi);font-weight:800;font-size:12pt;color:#2E3237}
+.sheet .s-cont .sc-sub{font-size:9pt;color:#6E7A83;margin-top:.8mm}
+.sheet .s-cont .sc-doc{text-align:left}
+.sheet .s-cont .sc-title{font-family:var(--kufi);font-weight:700;font-size:11pt;color:#4C5A66}
+.sheet .s-cont .s-po{margin-top:1.5mm}
+.sheet .s-pg{font-size:8.5pt;color:#6E7A83}
+.sheet.paged .s-foot{margin-top:auto}
+.sheet.paged.lastpage .s-foot{margin-top:7mm}
+/* وضع مضغوط: يوفّر مساحة بسيطة عشان الورقة تفضل صفحة واحدة من غير ما الخط يبقى صغير */
+.sheet.compact .s-top{padding:5mm 12mm 4mm}
+.sheet.compact .s-cards{margin-top:3.6mm;gap:3.4mm}
+.sheet.compact .s-card{padding:2.2mm 3mm}
+.sheet.compact .s-fabric{margin-top:3mm;padding:2.2mm 4mm}
+.sheet.compact .s-fabric .fname{font-size:12.5pt}
+.sheet.compact .s-nums{margin-top:3.4mm;gap:3.4mm}
+.sheet.compact .s-num{padding:3.4mm 3mm}
+.sheet.compact .s-num b{font-size:22pt}
+.sheet.compact .s-note{margin-top:3.6mm;padding:2.6mm 4.5mm;font-size:10pt}
+.sheet.compact .s-table{margin-top:4.4mm;font-size:11pt}
+.sheet.compact .s-table th{padding:2.4mm 3.5mm}
+.sheet.compact .s-table td{padding:2.4mm 3.5mm}
+.sheet.compact .s-exec{padding:3.4mm 4.5mm 2.6mm}
+.sheet.compact .s-exec .ln{height:8.6mm}
+.sheet.compact .s-exec .nl{height:6.2mm}
+.sheet.compact .s-foot{margin-top:6mm}
+.sheet .s-top{display:flex;align-items:center;justify-content:space-between;gap:8mm;padding:6mm 12mm 4.5mm;
   background:linear-gradient(120deg,#FBE7D8,#FFFBF6 62%,#F1F6F8);border-bottom:1mm solid #EFA97E}
 .sheet .s-brand{display:flex;align-items:center;gap:5mm}
 .sheet .s-brand .plate{background:#fff;border-radius:3mm;padding:1.6mm;box-shadow:0 .6mm 2mm rgba(47,33,24,.10)}
@@ -273,7 +303,7 @@ a{color:inherit;text-decoration:none}
 .sheet .s-dtitle{font-family:var(--kufi);font-weight:700;font-size:13.5pt;color:#2E3237}
 .sheet .s-po{display:inline-block;margin-top:2mm;background:#EFA97E;color:#2E3237;border-radius:2.5mm;padding:1.4mm 3.4mm;
   font-family:var(--kufi);font-weight:800;font-size:10.5pt;direction:ltr}
-.sheet .s-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:4mm;margin:5mm 12mm 0}
+.sheet .s-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:4mm;margin:4mm 12mm 0}
 .sheet .s-card{background:#FBF7F2;border:.35mm solid #E6DED5;border-radius:3mm;padding:2.8mm 3.2mm}
 .sheet .s-card .k{font-size:8.5pt;color:#6E7A83}
 .sheet .s-card .v{font-family:var(--kufi);font-weight:800;font-size:11.5pt;color:#2E3237;margin-top:.8mm;line-height:1.3}
@@ -281,21 +311,21 @@ a{color:inherit;text-decoration:none}
   align-items:baseline;justify-content:center;white-space:nowrap;overflow:hidden}
 .sheet .s-fabric .tag{font-size:9pt;color:#9C4630}
 .sheet .s-fabric .fname{font-family:var(--kufi);font-weight:800;font-size:14pt;color:#4C5A66}
-.sheet .s-nums{display:grid;grid-template-columns:repeat(4,1fr);gap:4mm;margin:5mm 12mm 0}
+.sheet .s-nums{display:grid;grid-template-columns:repeat(4,1fr);gap:4mm;margin:4mm 12mm 0}
 .sheet .s-num{background:#FFFFFF;border:.35mm solid #E6DED5;border-radius:4mm;padding:5mm 3mm;text-align:center;position:relative;overflow:hidden}
 .sheet .s-num::before{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:1.6mm;background:#EFA97E}
 .sheet .s-num.blue::before{background:#5D6C76}
 .sheet .s-num.sage::before{background:#5F7F6A}
 .sheet .s-num b{display:block;font-family:var(--kufi);font-weight:800;font-size:27pt;color:#2E3237;line-height:1}
 .sheet .s-num span{display:block;font-size:9pt;color:#6E7A83;margin-top:2mm}
-.sheet .s-table{width:calc(100% - 24mm);margin:7mm 12mm 0;border-collapse:collapse;font-size:11.5pt}
+.sheet .s-table{width:calc(100% - 24mm);margin:6mm 12mm 0;border-collapse:collapse;font-size:11.5pt}
 .sheet .s-table th{font-family:var(--kufi);font-weight:700;font-size:10pt;color:#4C5A66;background:#EDF2F4;padding:3.2mm 3.5mm;text-align:right}
 .sheet .s-table th:first-child{border-start-start-radius:2.5mm}
 .sheet .s-table th:last-child{border-start-end-radius:2.5mm}
 .sheet .s-table td{padding:4mm 3.5mm;border-bottom:.3mm solid #E6DED5;font-family:var(--kufi);font-weight:700;color:#2E3237}
 .sheet .s-table td .u{font-family:var(--sans);font-weight:400;font-size:8.5pt;color:#6E7A83}
 .sheet .s-table tr.total td{background:#FBF7F2;font-size:12.5pt;border-bottom:0}
-.sheet .s-note{margin:7mm 12mm 0;background:#F8E3DE;border-inline-start:2mm solid #EFA97E;border-radius:3mm;padding:3.6mm 4.5mm;
+.sheet .s-note{margin:6mm 12mm 0;background:#F8E3DE;border-inline-start:2mm solid #EFA97E;border-radius:3mm;padding:3.6mm 4.5mm;
   font-size:11pt;color:#4C5A66;display:flex;gap:2mm;align-items:baseline}
 .sheet .s-note b{font-family:var(--kufi);font-weight:800;color:#2E3237}
 .sheet .s-exec{margin:auto 12mm 0;background:#FBF7F2;border:.35mm solid #E6DED5;border-radius:3mm;padding:4.4mm 4.5mm 3.4mm}
@@ -307,7 +337,7 @@ a{color:inherit;text-decoration:none}
 .sheet .s-exec .ln{border-bottom:.35mm dotted #96A0A7;height:10mm}
 .sheet .s-exec .notes{margin-top:2.5mm}
 .sheet .s-exec .nl{border-bottom:.35mm dotted #D9C6B9;height:7.6mm}
-.sheet .s-foot{margin-top:8mm;padding:2mm 12mm 4mm;display:flex;justify-content:space-between;font-size:8.5pt;color:#6E7A83;border-top:.4mm solid #E6DED5}
+.sheet .s-foot{margin-top:7mm;padding:2mm 12mm 4mm;display:flex;justify-content:space-between;font-size:8.5pt;color:#6E7A83;border-top:.4mm solid #E6DED5}
 .sheet .s-foot .r{direction:ltr}
 
 
@@ -488,8 +518,13 @@ body{
   body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .topbar,.tabbar,.fab,.inv-actions,.toast,.no-print,.seg{display:none!important}
   .wrap{max-width:none;padding:0;margin:0}
-  .sheet-wrap{overflow:visible;border-radius:0}
-  .sheet{transform:none!important;box-shadow:none;margin:0;width:210mm;height:297mm}
+  .sheet-wrap{overflow:visible;border-radius:0;box-shadow:none;height:auto!important;
+    break-inside:avoid;break-after:page}
+  .sheet-wrap:last-child{break-after:auto}
+  .sheet-pages{display:block}
+  .sheet{transform:none!important;box-shadow:none;margin:0;width:210mm;min-height:297mm;height:auto;overflow:visible}
+  .s-table tr,.s-table thead,.s-exec,.s-note,.s-foot,.s-top,.s-cards,.s-nums,.s-fabric,.s-cont{break-inside:avoid}
+  .s-table thead{display:table-header-group}
 }
 @media (max-width:400px){
   .hero-card .hc-big .n{font-size:56px}
@@ -725,7 +760,7 @@ function route(){
   else if(name === 'today'){ html = viewToday(); }
   else if(name === 'new'){ html = viewNew(); after = afterNew; tab = 'home'; }
   else if(name === 'order'){ html = viewOrder(arg); after = afterOrder; tab = 'home'; }
-  else if(name === 'invoice'){ html = viewInvoice(arg); after = afterInvoice; tab = 'home'; }
+  else if(name === 'invoice'){ html = viewInvoice(arg); after = function(){ afterInvoice(arg); }; tab = 'home'; }
   else if(name === 'settings'){ html = viewSettings(); after = afterSettings; tab = 'settings'; }
   else { html = viewHome(); after = afterHome; tab = 'home'; }
 
@@ -1148,7 +1183,24 @@ function viewInvoice(id){
   + '<div class="sec-title" style="margin-top:20px">الورقة اللي هتتطبع</div>'
   + '</div>'
 
-  + '<div class="sheet-wrap"><div class="sheet" id="sheet">'
+  + '<div class="sheet-pages" id="sheetPages"><div class="sheet-wrap"><div class="sheet" id="sheet">'
+  +   sheetHeadHTML(o, rem, remKg, prep)
+  +   '<table class="s-table">' + sheetTableHeadHTML()
+  +     '<tbody>' + rows + sheetTotalRowHTML(o, prep, remKg) + '</tbody>'
+  +   '</table>'
+  +   sheetExecHTML()
+  +   sheetFootHTML(o, 1, 1)
+  + '</div></div></div>';
+  return s;
+}
+
+/* ===================== ورقة التجهيز: أجزاء الورقة ===================== */
+var MM = 96 / 25.4;                  /* 1mm بالبكسل عند 96dpi */
+var SHEET_PAGE_H = 297 * MM;         /* ارتفاع صفحة A4 = 1122.5px */
+var SHEET_SAFE = 4;                 /* هامش أمان بسيط ضد فروق التقريب */
+
+function sheetHeadHTML(o, rem, remKg, prep){
+  return ''
   +   '<div class="s-top">'
   +     '<div class="s-brand"><div class="plate"><img src="' + LOGO + '" alt=""></div>'
   +       '<div><div class="s-cname">التوحيد إيجيبت</div><div class="s-cdept">قسم التجهيز</div></div></div>'
@@ -1173,13 +1225,32 @@ function viewInvoice(id){
         return '<div class="s-note">المتبقي للتحضير: '
              + left.map(function(l){ return '<b>' + nf(l.remKg / l.weight) + ' حوض × ' + nf(l.weight) + ' كجم</b>'; }).join(' + ')
              + ' = <b>' + nf(remKg) + ' كجم</b></div>';
-      })()
-  +   '<table class="s-table">'
-  +     '<thead><tr><th>وزن الحوض</th><th>عدد الأحواض</th><th>إجمالي الوزن</th><th>تم تجهيزه</th><th>المتبقي</th></tr></thead>'
-  +     '<tbody>' + rows
-  +       '<tr class="total"><td>الإجمالي</td><td>' + nf(totalTubs(o)) + '</td><td>' + nf(totalKg(o)) + ' <span class="u">كجم</span></td><td>' + nf(prep) + ' <span class="u">كجم</span></td><td>' + nf(remKg) + ' <span class="u">كجم</span></td></tr>'
-  +     '</tbody>'
-  +   '</table>'
+      })();
+}
+function sheetContHTML(o){
+  return '<div class="s-cont">'
+       +   '<div><div class="sc-name">التوحيد إيجيبت · قسم التجهيز</div>'
+       +     '<div class="sc-sub">' + esc(o.customer) + ' · ' + esc(o.fabricType) + (o.fabricName ? ' ' + esc(o.fabricName) : '') + '</div></div>'
+       +   '<div class="sc-doc"><div class="sc-title">ورقة تجهيز طلبية صباغة · تابع</div><div class="s-po">' + esc(o.po) + '</div></div>'
+       + '</div>';
+}
+function sheetTableHeadHTML(){
+  return '<thead><tr><th>وزن الحوض</th><th>عدد الأحواض</th><th>إجمالي الوزن</th><th>تم تجهيزه</th><th>المتبقي</th></tr></thead>';
+}
+function sheetRowHTML(l){
+  return '<tr>'
+       +    '<td>' + nf(l.weight) + ' <span class="u">كجم</span></td>'
+       +    '<td>' + nf(l.tubs) + '</td>'
+       +    '<td>' + nf(l.lineKg) + ' <span class="u">كجم</span></td>'
+       +    '<td>' + nf(l.used) + ' <span class="u">كجم</span></td>'
+       +    '<td>' + nf(l.remKg) + ' <span class="u">كجم</span></td>'
+       +  '</tr>';
+}
+function sheetTotalRowHTML(o, prep, remKg){
+  return '<tr class="total"><td>الإجمالي</td><td>' + nf(totalTubs(o)) + '</td><td>' + nf(totalKg(o)) + ' <span class="u">كجم</span></td><td>' + nf(prep) + ' <span class="u">كجم</span></td><td>' + nf(remKg) + ' <span class="u">كجم</span></td></tr>';
+}
+function sheetExecHTML(){
+  return ''
   +   '<div class="s-exec">'
   +     '<div class="etitle">تنفيذ الورقة</div>'
   +     '<div class="fields">'
@@ -1188,24 +1259,132 @@ function viewInvoice(id){
   +       '<div class="field2"><div class="fl">مراجعة المشرف</div><div class="ln"></div></div>'
   +     '</div>'
   +     '<div class="notes"><div class="fl">ملاحظات</div><div class="nl"></div><div class="nl"></div><div class="nl"></div><div class="nl"></div></div>'
-  +   '</div>'
-  +   '<div class="s-foot"><div>التوحيد إيجيبت · قسم التجهيز</div><div class="r">' + esc(o.po) + '</div></div>'
-  + '</div></div>';
-  return s;
+  +   '</div>';
 }
-function fitSheet(){
+function sheetFootHTML(o, pageNo, pageCount){
+  var mid = pageCount > 1 ? '<div class="s-pg">صفحة ' + pageNo + ' من ' + pageCount + '</div>' : '<div></div>';
+  return '<div class="s-foot"><div>التوحيد إيجيبت · قسم التجهيز</div>' + mid + '<div class="r">' + esc(o.po) + '</div></div>';
+}
+
+/* ارتفاع المحتوى الحقيقي للورقة (بدون الحد الأدنى 297mm) */
+function sheetContentH(sheet){
+  var prev = sheet.style.minHeight;
+  sheet.style.minHeight = '0px';
+  var h = sheet.getBoundingClientRect().height;
+  sheet.style.minHeight = prev;
+  return h;
+}
+
+/* توزيع صفوف الأوزان على صفحات A4 بحيث مفيش أي حاجة بتتقص */
+function layoutSheet(o){
+  var box = document.getElementById('sheetPages');
   var sheet = document.getElementById('sheet');
-  if(!sheet) return;
-  var wrap = sheet.parentElement;
+  if(!box || !sheet) return;
   sheet.style.transform = 'none';
-  var w = sheet.offsetWidth || 794;
-  var avail = wrap.clientWidth;
-  var scale = Math.min(1, avail / w);
-  sheet.style.transform = 'scale(' + scale + ')';
-  wrap.style.height = (sheet.offsetHeight * scale) + 'px';
-}
-function afterInvoice(){
+
+  /* 1) الورقة طبيعية */
+  sheet.classList.remove('compact');
+  if(sheetContentH(sheet) <= SHEET_PAGE_H - SHEET_SAFE){ fitSheet(); return; }
+
+  /* 2) وضع مضغوط بسيط — الطلبيات القريبة تفضل صفحة واحدة بخط مقروء */
+  sheet.classList.add('compact');
+  if(sheetContentH(sheet) <= SHEET_PAGE_H - SHEET_SAFE){ fitSheet(); return; }
+  sheet.classList.remove('compact');
+
+  /* 3) صفحات A4 متعددة */
+  var lines = allocation(o);
+  var tbl = sheet.querySelector('.s-table');
+  var thead = sheet.querySelector('.s-table thead');
+  var trs = [].slice.call(sheet.querySelectorAll('.s-table tbody tr'));
+  var exec = sheet.querySelector('.s-exec');
+  var foot = sheet.querySelector('.s-foot');
+  var sheetTop = sheet.getBoundingClientRect().top;
+
+  var headH = tbl.getBoundingClientRect().top - sheetTop;
+  var theadH = thead.offsetHeight;
+  var rowH = trs.slice(0, lines.length).map(function(tr){ return tr.offsetHeight; });
+  var totalH = trs.length ? trs[trs.length - 1].offsetHeight : 0;
+  var execH = exec ? exec.offsetHeight : 0;
+  var footH = foot ? foot.offsetHeight : 0;
+  var footGap = foot ? (parseFloat(getComputedStyle(foot).marginTop) || 0) : 0;
+  var execGap = 6 * MM;
+
+  var probe = document.createElement('div');
+  probe.className = 'sheet cont';
+  probe.style.cssText = 'position:absolute;left:-9999px;top:0;visibility:hidden;min-height:0;height:auto';
+  probe.innerHTML = sheetContHTML(o) + '<table class="s-table">' + sheetTableHeadHTML() + '</table>';
+  box.appendChild(probe);
+  var contH = probe.querySelector('.s-table').getBoundingClientRect().top - probe.getBoundingClientRect().top;
+  box.removeChild(probe);
+
+  var pageH = SHEET_PAGE_H - SHEET_SAFE;
+  var footBlock = footGap + footH;
+  var tailReserve = execGap + execH + footBlock;
+  var cap1 = pageH - headH - theadH - footBlock;
+  var capK = pageH - contH - theadH - footBlock;
+  var sumRows = rowH.reduce(function(a,b){ return a + b; }, 0);
+
+  var N = 1;
+  while(N < 60 && sumRows + totalH + tailReserve > cap1 + (N - 1) * capK) N++;
+
+  var pages = [], i = 0;
+  for(var k = 0; k < N; k++){
+    var isLast = (k === N - 1);
+    var capRows = (k === 0 ? cap1 : capK) - (isLast ? (totalH + tailReserve) : 0);
+    var fit = 0, used = 0;
+    while(i + fit < rowH.length && used + rowH[i + fit] <= capRows){ used += rowH[i + fit]; fit++; }
+    var remaining = rowH.length - i;
+    var take;
+    if(isLast){
+      take = remaining;
+    } else {
+      var spaceAfter = 0;
+      for(var j = k + 1; j < N; j++){
+        spaceAfter += (j === 0 ? cap1 : capK) - (j === N - 1 ? (totalH + tailReserve) : 0);
+      }
+      var share = (capRows + spaceAfter) > 0 ? remaining * capRows / (capRows + spaceAfter) : remaining;
+      take = Math.round(share);
+      take = Math.max(1, Math.min(take, fit, remaining - (N - 1 - k)));
+    }
+    take = Math.max(0, Math.min(take, remaining));
+    pages.push({ start: i, count: take });
+    i += take;
+  }
+  if(i < rowH.length){ pages[pages.length - 1].count += rowH.length - i; }
+
+  var rem = remainingTubs(o), remKg = remainingKg(o), prep = preparedKg(o);
+  box.innerHTML = pages.map(function(pg, n){
+    var isLast = n === pages.length - 1;
+    var rowsHtml = '';
+    for(var q = 0; q < pg.count; q++) rowsHtml += sheetRowHTML(lines[pg.start + q]);
+    return '<div class="sheet-wrap"><div class="sheet paged' + (n ? ' cont' : '') + (isLast ? ' lastpage' : '') + '">'
+         +   (n ? sheetContHTML(o) : sheetHeadHTML(o, rem, remKg, prep))
+         +   '<table class="s-table">' + sheetTableHeadHTML() + '<tbody>'
+         +     rowsHtml
+         +     (isLast ? sheetTotalRowHTML(o, prep, remKg) : '')
+         +   '</tbody></table>'
+         +   (isLast ? sheetExecHTML() : '')
+         +   sheetFootHTML(o, n + 1, pages.length)
+         + '</div></div>';
+  }).join('');
   fitSheet();
+}
+
+function fitSheet(){
+  Array.prototype.forEach.call(document.querySelectorAll('#sheetPages .sheet-wrap'), function(wrap){
+    var sheet = wrap.querySelector('.sheet');
+    if(!sheet) return;
+    sheet.style.transform = 'none';
+    var w = sheet.offsetWidth || 794;
+    var avail = wrap.clientWidth;
+    var scale = Math.min(1, avail / w);
+    sheet.style.transform = 'scale(' + scale + ')';
+    wrap.style.height = (sheet.offsetHeight * scale) + 'px';
+  });
+}
+function afterInvoice(id){
+  var o = getOrder(id);
+  if(o) layoutSheet(o); else fitSheet();
   var b = document.getElementById('btnPrint');
   if(b) b.addEventListener('click', function(){ window.print(); });
 }
